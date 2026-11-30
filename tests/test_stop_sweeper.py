@@ -437,7 +437,7 @@ def test_sweep_does_not_latch_when_renew_cannot_confirm_order(store):
     assert not store.swept_today()
 
 
-def test_sweep_places_market_at_quarter_qty(store):
+def test_sweep_places_market_at_mapped_qty(store):
     c = OrderIdClient()
     out = sweep(c, store, ["NBIS"], dry_run=False, trail_percent=12,
                 qty_map={"NBIS": 130}, price_map={"NBIS": 100.0},
@@ -447,7 +447,7 @@ def test_sweep_places_market_at_quarter_qty(store):
     assert len(c.placed) == 1
     payload, _ = c.placed[0]
     assert payload["type"] == "market"
-    assert payload["quantity"] == "32"
+    assert payload["quantity"] == "26"
     assert payload["trailing_peg"]["percentage"] == "6.0"
     assert "price" not in payload
 
