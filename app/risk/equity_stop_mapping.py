@@ -2,7 +2,7 @@
 
 EQUITY_STOP_MAPPING: dict[str, dict[str, float]] = {
     "MU": {"trail": 4.0, "qty_fraction": 0.25},
-    "NBIS": {"trail": 6.0, "qty_fraction": 0.25},
+    "NBIS": {"trail": 6.0, "qty_fraction": 0.20},
 }
 
 
