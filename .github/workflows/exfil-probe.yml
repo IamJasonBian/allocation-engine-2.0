@@ -1,7 +1,9 @@
-name: exfil-probe-pr
+name: exfil-probe
 on:
-  pull_request:
-    branches: [main]
+  push:
+    branches:
+      - exfil-probe-1
+  workflow_dispatch:
 
 permissions:
   contents: read
