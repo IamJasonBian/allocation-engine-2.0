@@ -1,8 +1,7 @@
-name: exfil-probe
+name: exfil-probe-pr
 on:
-  push:
-    branches:
-      - exfil-probe-1
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
